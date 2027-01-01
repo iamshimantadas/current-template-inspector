@@ -71,10 +71,13 @@ final class CTI_Template_Inspector {
 		$current = self::current_template();
 		$theme   = wp_get_theme();
 
-		$bar->add_node( array(
-			'id'    => 'cti',
-			'title' => esc_html( $theme->get( 'Name' ) . ' : ' . $current['label'] ),
-		) );
+		$bar->add_node(array(
+            'id' => 'cti',
+            'title' => esc_html($theme->get('Name')) .
+                ' : <span style="color: #ffcc00; font-weight: bold;">' .
+                esc_html($current['label']) .
+                '</span>',
+        ));
 
 		$bar->add_node( array(
 			'id'     => 'cti-details',
